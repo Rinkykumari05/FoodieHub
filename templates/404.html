@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Page not found{% endblock %}
+{% block content %}<section class="empty-v5" style="min-height:60vh;display:grid;place-items:center;text-align:center"><div><div style="font-size:4rem;color:#e23744;font-weight:900">404</div><h1>We couldn't find that page</h1><p>Let's get you back to something delicious.</p><a class="btn btn-danger px-4" href="{% url 'restaurant-list' %}">Explore restaurants</a></div></section>{% endblock %}

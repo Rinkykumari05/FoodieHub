@@ -1,0 +1,10 @@
+<article class="restaurant-card-v5">
+  <div class="restaurant-image-wrap-v7">
+    <a href="{% url 'restaurant-detail' restaurant.pk %}" class="restaurant-image-v5">
+      <img src="{% if restaurant.has_valid_image %}{{ restaurant.image.url }}{% else %}{{ restaurant.fallback_image }}{% endif %}" data-local-fallback="{{ restaurant.local_fallback_image }}" alt="{{ restaurant.name }} food" loading="eager" onerror="this.onerror=null;this.src=this.dataset.localFallback;">
+      <span class="discount-badge-v5">{% cycle '50% OFF' '30% OFF' '20% OFF' 'FREE DELIVERY' %}</span>
+    </a>
+    {% if user.is_authenticated and user.is_customer %}<form method="post" action="{% url 'toggle-favorite' restaurant.pk %}" class="save-form-v6" data-save-form>{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="save-btn-v6 {% if restaurant.is_favorite %}saved{% endif %}" type="submit" aria-label="Save {{ restaurant.name }}" title="Save restaurant"><i class="bi {% if restaurant.is_favorite %}bi-bookmark-fill{% else %}bi-bookmark{% endif %}"></i></button></form>{% endif %}
+  </div>
+  <div class="restaurant-body-v5"><div class="restaurant-name-row-v5"><a href="{% url 'restaurant-detail' restaurant.pk %}">{{ restaurant.name }}</a><span><i class="bi bi-star-fill"></i> {{ restaurant.rating|floatformat:1 }}</span></div><p>{{ restaurant.cuisine_type|default:'Multi-cuisine' }} · {{ restaurant.city }}</p><div class="restaurant-meta-v5"><span><i class="bi bi-clock"></i> 30–40 min</span><span><i class="bi bi-person"></i> ₹300 for two</span></div></div>
+</article>

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Login or sign up{% endblock %}
+{% block content %}
+<div class="auth-page"><div class="auth-panel"><div class="auth-brand"><span>🍴</span> Foodie<span>Hub</span></div><div class="auth-icon">📱</div><h1>Good food starts <span>here.</span></h1><p class="auth-lead">Enter your mobile number to continue. We'll use a one-time password for a quick, password-free login.</p><form method="post" class="auth-form">{% csrf_token %}<label>Mobile number</label><div class="phone-input"><span>🇮🇳 +91</span>{{ form.phone }}</div>{% if form.phone.errors %}<div class="field-error">{{ form.phone.errors }}</div>{% endif %}<button class="auth-cta">Continue with OTP <i class="bi bi-arrow-right"></i></button></form><div class="auth-points"><span>✓ Password-free sign in</span><span>✓ Secure OTP verification</span><span>✓ Fast checkout and tracking</span></div><div class="auth-footer"><p>Restaurant owner?</p><a href="{% url 'owner-login' %}">Login as partner</a><span>·</span><a href="{% url 'register' %}">List your restaurant</a></div><small>By continuing, you agree to FoodieHub's Terms and Privacy Policy.</small></div></div>
+{% endblock %}

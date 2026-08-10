@@ -1,0 +1,7 @@
+from django.urls import path
+from . import views
+urlpatterns=[
+ path('',views.RestaurantListView.as_view(),name='restaurant-list'), path('restaurant/<int:pk>/',views.RestaurantDetailView.as_view(),name='restaurant-detail'),
+ path('dashboard/',views.OwnerDashboardView.as_view(),name='owner-dashboard'), path('dashboard/add/',views.RestaurantCreateView.as_view(),name='restaurant-add'), path('dashboard/<int:pk>/edit/',views.RestaurantUpdateView.as_view(),name='restaurant-edit'), path('dashboard/<int:pk>/delete/',views.RestaurantDeleteView.as_view(),name='restaurant-delete'), path('dashboard/<int:pk>/menu/',views.OwnerRestaurantMenuView.as_view(),name='owner-restaurant-menu'), path('dashboard/<int:restaurant_id>/menu/add/',views.MenuItemCreateView.as_view(),name='menuitem-add'), path('dashboard/menu/<int:pk>/edit/',views.MenuItemUpdateView.as_view(),name='menuitem-edit'), path('dashboard/menu/<int:pk>/delete/',views.MenuItemDeleteView.as_view(),name='menuitem-delete'), path('dashboard/menu/<int:pk>/toggle/',views.toggle_menu_availability,name='toggle-menu-availability'),
+ path('admin-panel/',views.admin_dashboard,name='admin-dashboard'), path('admin-panel/restaurants/',views.admin_restaurants,name='admin-restaurants'), path('admin-panel/restaurants/<int:pk>/approve/',views.approve_restaurant,name='approve-restaurant'), path('admin-panel/restaurants/<int:pk>/reject/',views.reject_restaurant,name='reject-restaurant'),
+]

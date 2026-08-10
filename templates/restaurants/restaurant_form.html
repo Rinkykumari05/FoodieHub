@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Edit restaurant{% else %}Add restaurant{% endif %} · FoodieHub{% endblock %}
+{% block content %}
+<div class="form-shell partner-business-page"><div class="form-card partner-business-card">
+  <a href="{% url 'owner-dashboard' %}" class="meta"><i class="bi bi-arrow-left"></i> PARTNER DASHBOARD</a>
+  <div class="business-form-heading"><span>RESTAURANT PROFILE</span><h1>{% if object %}Update your restaurant{% else %}Set up your restaurant{% endif %}</h1><p>Keep your restaurant information clear, accurate and attractive to customers.</p></div>
+  {% if object and object.approval_status == 'REJECTED' %}<div class="admin-note mb-4"><strong>Admin feedback:</strong> {{ object.approval_note|default:'Please review your details and submit again.' }}</div>{% endif %}
+  <form method="post" enctype="multipart/form-data" class="partner-business-form">{% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-section-title"><span>1</span><div><strong>Basic information</strong><small>Name, cuisine and location</small></div></div>
+    <div class="business-grid two-col">
+      <div class="business-field">{{ form.name.label_tag }}{{ form.name }}{% for error in form.name.errors %}<div class="business-error">{{ error }}</div>{% endfor %}</div>
+      <div class="business-field">{{ form.cuisine_type.label_tag }}{{ form.cuisine_type }}{% for error in form.cuisine_type.errors %}<div class="business-error">{{ error }}</div>{% endfor %}</div>
+      <div class="business-field">{{ form.city.label_tag }}{{ form.city }}{% for error in form.city.errors %}<div class="business-error">{{ error }}</div>{% endfor %}</div>
+      <div class="business-field">{{ form.image.label_tag }}{{ form.image }}<small class="field-help">JPG, PNG or WebP · max 5 MB</small>{% for error in form.image.errors %}<div class="business-error">{{ error }}</div>{% endfor %}<img id="restaurant-image-preview" class="business-image-preview" alt="Restaurant image preview"></div>
+    </div>
+
+    <div class="form-section-title"><span>2</span><div><strong>Restaurant details</strong><small>Help customers understand your place</small></div></div>
+    <div class="business-grid">
+      <div class="business-field full">{{ form.description.label_tag }}{{ form.description }}{% for error in form.description.errors %}<div class="business-error">{{ error }}</div>{% endfor %}</div>
+      <div class="business-field full">{{ form.address.label_tag }}{{ form.address }}{% for error in form.address.errors %}<div class="business-error">{{ error }}</div>{% endfor %}</div>
+    </div>
+
+    <div class="business-actions"><button class="btn btn-danger business-primary" type="submit">{% if object %}Submit changes for approval{% else %}Submit restaurant{% endif %}</button><a href="{% url 'owner-dashboard' %}" class="btn btn-light-outline">Cancel</a></div>
+  </form>
+</div></div>
+{% endblock %}
+{% block extra_js %}<script>document.addEventListener('DOMContentLoaded',()=>{const input=document.querySelector('.partner-business-form input[type=file]');const preview=document.querySelector('#restaurant-image-preview');if(input&&preview){input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(file){preview.src=URL.createObjectURL(file);preview.classList.add('show');}});}});</script>{% endblock %}

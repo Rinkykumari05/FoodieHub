@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Become a partner{% endblock %}
+{% block content %}
+<section class="partner-auth-page partner-register-page">
+  <div class="partner-register-grid">
+    <aside class="partner-benefits">
+      <div class="partner-brand partner-brand-light"><span class="partner-brand-icon"><i class="bi bi-shop-window"></i></span><div><strong>FoodieHub</strong><small>for Business</small></div></div>
+      <h1>Grow your restaurant with us.</h1>
+      <p>Reach hungry customers, manage orders and grow your business from one simple dashboard.</p>
+      <div class="benefit-list">
+        <div><i class="bi bi-check2-circle"></i><span><b>Reach more customers</b><small>Get discovered by people looking for food nearby.</small></span></div>
+        <div><i class="bi bi-check2-circle"></i><span><b>Manage everything in one place</b><small>Orders, menu, restaurant details and performance.</small></span></div>
+        <div><i class="bi bi-check2-circle"></i><span><b>Admin verified onboarding</b><small>Your restaurant goes live after approval.</small></span></div>
+      </div>
+    </aside>
+
+    <div class="partner-auth-card partner-register-card">
+      <div class="partner-form-heading"><span class="mini-label">PARTNER ONBOARDING</span><h2>Create your account</h2><p>Enter your details below to start your restaurant partnership.</p></div>
+      <div class="partner-steps compact"><span class="active">1 Account</span><span>2 Restaurant</span><span>3 Approval</span></div>
+      <form method="post" class="partner-form partner-register-form">{% csrf_token %}
+        {% if form.non_field_errors %}<div class="partner-error">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="partner-form-grid">
+          <div class="partner-field">{{ form.name.label_tag }}{{ form.name }}{% for error in form.name.errors %}<div class="partner-field-error">{{ error }}</div>{% endfor %}</div>
+          <div class="partner-field">{{ form.username.label_tag }}{{ form.username }}{% for error in form.username.errors %}<div class="partner-field-error">{{ error }}</div>{% endfor %}</div>
+          <div class="partner-field">{{ form.email.label_tag }}{{ form.email }}{% for error in form.email.errors %}<div class="partner-field-error">{{ error }}</div>{% endfor %}</div>
+          <div class="partner-field">{{ form.phone.label_tag }}{{ form.phone }}{% for error in form.phone.errors %}<div class="partner-field-error">{{ error }}</div>{% endfor %}</div>
+          <div class="partner-field">{{ form.password1.label_tag }}{{ form.password1 }}{% for error in form.password1.errors %}<div class="partner-field-error">{{ error }}</div>{% endfor %}</div>
+          <div class="partner-field">{{ form.password2.label_tag }}{{ form.password2 }}{% for error in form.password2.errors %}<div class="partner-field-error">{{ error }}</div>{% endfor %}</div>
+        </div>
+        <button class="partner-submit" type="submit">Create partner account <i class="bi bi-arrow-right"></i></button>
+      </form>
+      <p class="partner-switch">Already a partner? <a href="{% url 'owner-login' %}">Sign in</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

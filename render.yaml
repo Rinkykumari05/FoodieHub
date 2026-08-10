@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: foodiehub
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: python -m gunicorn zomato_clone.wsgi:application
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: foodiehub-db
+          property: connectionString
+
+databases:
+  - name: foodiehub-db
+    plan: free
