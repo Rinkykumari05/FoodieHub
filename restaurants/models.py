@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.urls import reverse
+from cloudinary.models import CloudinaryField
 
 
 class Restaurant(models.Model):
@@ -15,7 +16,7 @@ class Restaurant(models.Model):
     cuisine_type = models.CharField(max_length=100, blank=True)
     city = models.CharField(max_length=100)
     address = models.CharField(max_length=255)
-    image = models.ImageField(upload_to='restaurants/', blank=True, null=True)
+    image = CloudinaryField('image', folder='restaurants/', blank=True, null=True)
     approval_status = models.CharField(max_length=20, choices=ApprovalStatus.choices, default=ApprovalStatus.PENDING)
     approval_note = models.TextField(blank=True, help_text='Admin note shown to the restaurant partner when approval needs attention.')
     is_active = models.BooleanField(default=False)
@@ -43,7 +44,7 @@ class MenuItem(models.Model):
     price = models.DecimalField(max_digits=8, decimal_places=2)
     category = models.CharField(max_length=100, blank=True)
     food_type = models.CharField(max_length=10, choices=FoodType.choices, default=FoodType.VEG)
-    image = models.ImageField(upload_to='menu_items/', blank=True, null=True)
+    image = CloudinaryField('image', folder='menu_items/', blank=True, null=True)
     is_available = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
